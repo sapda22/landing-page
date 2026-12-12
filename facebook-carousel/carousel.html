@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>קרוסלה: 5 טעויות פנסיוניות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #3F7BD9; --blue-dark: #2C5FB0; --blue-deep: #1E4A8F; --blue-soft: #EEF4FD;
+    --gold: #E5A637; --gold-dark: #C98C1F; --gold-soft: #FDF4E3;
+    --ink: #1B2638; --muted: #5B6679;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Heebo", sans-serif; background: #ccc; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .slide {
+    width: 1080px; height: 1080px; position: relative; overflow: hidden;
+    background: #fff; padding: 96px 96px 0; display: flex; flex-direction: column;
+    margin-bottom: 40px;
+  }
+  /* רקע עדין */
+  .slide::before {
+    content: ""; position: absolute; width: 720px; height: 720px; border-radius: 50%;
+    background: radial-gradient(circle, var(--blue-soft) 0%, rgba(238,244,253,0) 70%);
+    top: -260px; left: -260px; z-index: 0;
+  }
+  .slide::after {
+    content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%;
+    background: radial-gradient(circle, var(--gold-soft) 0%, rgba(253,244,227,0) 70%);
+    bottom: -200px; right: -180px; z-index: 0;
+  }
+  .slide > * { position: relative; z-index: 1; }
+
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .logo { height: 64px; }
+  .count { font-size: 30px; font-weight: 700; color: var(--blue-dark); background: var(--blue-soft);
+           padding: 10px 26px; border-radius: 999px; letter-spacing: 1px; direction: ltr; }
+
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+  .num { font-size: 210px; font-weight: 900; line-height: .9; color: var(--gold);
+         letter-spacing: -6px; margin-bottom: 18px; direction: ltr; text-align: right; }
+  .label { display: inline-block; font-size: 34px; font-weight: 700; color: var(--blue-dark);
+           margin-bottom: 18px; }
+  h2 { font-size: 82px; font-weight: 800; line-height: 1.12; margin-bottom: 40px; letter-spacing: -1px; }
+  h2 .accent { color: var(--blue); }
+  .bar { width: 120px; height: 10px; border-radius: 10px; background: var(--gold); margin-bottom: 40px; }
+  p.text { font-size: 44px; line-height: 1.5; color: var(--muted); font-weight: 500; max-width: 860px; }
+  p.text strong { color: var(--ink); font-weight: 700; }
+
+  .bottom { height: 150px; display: flex; align-items: center; justify-content: space-between;
+            border-top: 3px solid var(--blue-soft); margin: 0 -96px; padding: 0 96px; background: rgba(255,255,255,.75); }
+  .site { font-size: 30px; font-weight: 600; color: var(--muted); direction: ltr; }
+  .swipe { display: flex; align-items: center; gap: 18px; font-size: 32px; font-weight: 700; color: var(--blue-dark); }
+  .swipe .arrow { width: 72px; height: 72px; border-radius: 50%; background: var(--gold);
+                  display: grid; place-items: center; box-shadow: 0 8px 22px rgba(229,166,55,.35); }
+  .swipe svg { width: 38px; height: 38px; stroke: #fff; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* שקף פתיחה */
+  .cover { background: linear-gradient(150deg, var(--blue) 0%, var(--blue-dark) 55%, var(--blue-deep) 100%); color: #fff; }
+  .cover::before { background: radial-gradient(circle, rgba(255,255,255,.14) 0%, rgba(255,255,255,0) 70%); }
+  .cover::after { background: radial-gradient(circle, rgba(229,166,55,.35) 0%, rgba(229,166,55,0) 70%); }
+  .cover .count { background: rgba(255,255,255,.15); color: #fff; }
+  .cover .logo-wrap { background: #fff; border-radius: 22px; padding: 14px 24px; }
+  .cover .logo { height: 56px; display: block; }
+  .cover .kicker { font-size: 38px; font-weight: 700; color: var(--gold); margin-bottom: 26px; }
+  .cover h1 { font-size: 118px; font-weight: 900; line-height: 1.05; letter-spacing: -2px; margin-bottom: 40px; }
+  .cover h1 .gold { color: var(--gold); }
+  .cover p.text { color: rgba(255,255,255,.88); }
+  .cover .bottom { background: transparent; border-top-color: rgba(255,255,255,.18); }
+  .cover .site { color: rgba(255,255,255,.75); }
+  .cover .swipe { color: #fff; }
+
+  /* שקף סיום */
+  .cta { background: linear-gradient(150deg, var(--blue) 0%, var(--blue-dark) 55%, var(--blue-deep) 100%); color: #fff; }
+  .cta::before { background: radial-gradient(circle, rgba(255,255,255,.14) 0%, rgba(255,255,255,0) 70%); }
+  .cta::after { background: radial-gradient(circle, rgba(229,166,55,.18) 0%, rgba(229,166,55,0) 70%); }
+  .cta .count { background: rgba(255,255,255,.15); color: #fff; }
+  .cta .logo-wrap { background: #fff; border-radius: 22px; padding: 14px 24px; }
+  .cta .logo { height: 56px; display: block; }
+  .cta .body { flex-direction: row; align-items: center; gap: 60px; }
+  .cta .photo { flex: 0 0 300px; height: 300px; border-radius: 50%; overflow: hidden;
+                border: 10px solid var(--gold); box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+  .cta .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+  .cta h2 { font-size: 74px; color: #fff; margin-bottom: 26px; }
+  .cta p.text { color: rgba(255,255,255,.9); font-size: 40px; margin-bottom: 40px; }
+  .cta .btn { display: inline-block; background: var(--gold); color: var(--ink); font-size: 40px; font-weight: 800;
+              padding: 24px 54px; border-radius: 999px; box-shadow: 0 12px 30px rgba(229,166,55,.45); }
+  .cta .bottom { background: transparent; border-top-color: rgba(255,255,255,.18); justify-content: center; gap: 60px; }
+  .cta .contact { font-size: 36px; font-weight: 700; color: #fff; direction: ltr; display: flex; align-items: center; gap: 14px; }
+  .cta .contact svg { width: 36px; height: 36px; fill: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- 1: פתיחה -->
+<section class="slide cover">
+  <div class="top">
+    <div class="logo-wrap"><img class="logo" src="../images/logo.png" alt=""></div>
+    <div class="count">1/7</div>
+  </div>
+  <div class="body">
+    <div class="kicker">ספיר דמארי · תכנון פרישה</div>
+    <h1>5 טעויות פנסיוניות <span class="gold">שעולות לכם ביוקר</span></h1>
+    <p class="text">רוב האנשים לא יודעים שהם עושים אותן. בדקו כמה מהן נכונות לגביכם.</p>
+  </div>
+  <div class="bottom">
+    <span class="site">sapirdamari.co.il</span>
+    <span class="swipe">החליקו
+      <span class="arrow"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="top"><img class="logo" src="../images/logo.png" alt=""><div class="count">2/7</div></div>
+  <div class="body">
+    <div class="num">01</div>
+    <h2>לא לבדוק <span class="accent">דמי ניהול</span></h2>
+    <div class="bar"></div>
+    <p class="text">הפרש שנראה קטן בדמי הניהול מצטבר לאורך השנים <strong>לעשרות אלפי שקלים ויותר</strong> עד הפרישה.</p>
+  </div>
+  <div class="bottom"><span class="site">sapirdamari.co.il</span>
+    <span class="swipe">החליקו<span class="arrow"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="top"><img class="logo" src="../images/logo.png" alt=""><div class="count">3/7</div></div>
+  <div class="body">
+    <div class="num">02</div>
+    <h2>להשאיר קרנות ישנות <span class="accent">מפוזרות</span></h2>
+    <div class="bar"></div>
+    <p class="text">כל מעבר עבודה משאיר קרן מאחור. קרן שלא מפקידים אליה עלולה <strong>לאבד את הכיסוי הביטוחי</strong>, ואף אחד לא עוקב אחריה.</p>
+  </div>
+  <div class="bottom"><span class="site">sapirdamari.co.il</span>
+    <span class="swipe">החליקו<span class="arrow"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="top"><img class="logo" src="../images/logo.png" alt=""><div class="count">4/7</div></div>
+  <div class="body">
+    <div class="num">03</div>
+    <h2>מסלול השקעה <span class="accent">שאף פעם לא בחרתם</span></h2>
+    <div class="bar"></div>
+    <p class="text">הרבה אנשים לא יודעים באיזה מסלול הכסף שלהם מושקע. כדאי לוודא שהוא <strong>מתאים לגיל ולרמת הסיכון שלכם</strong>.</p>
+  </div>
+  <div class="bottom"><span class="site">sapirdamari.co.il</span>
+    <span class="swipe">החליקו<span class="arrow"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="top"><img class="logo" src="../images/logo.png" alt=""><div class="count">5/7</div></div>
+  <div class="body">
+    <div class="num">04</div>
+    <h2>לשלם <span class="accent">פעמיים</span> על אותו ביטוח</h2>
+    <div class="bar"></div>
+    <p class="text">ביטוח חיים ואובדן כושר עבודה יכולים להופיע גם בפנסיה וגם בפוליסה פרטית. <strong>בדיקה פשוטה חוסכת כסף כל חודש.</strong></p>
+  </div>
+  <div class="bottom"><span class="site">sapirdamari.co.il</span>
+    <span class="swipe">החליקו<span class="arrow"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="top"><img class="logo" src="../images/logo.png" alt=""><div class="count">6/7</div></div>
+  <div class="body">
+    <div class="num">05</div>
+    <h2>לחכות לגיל 60 <span class="accent">כדי להתחיל לתכנן</span></h2>
+    <div class="bar"></div>
+    <p class="text">קצבה או הון, ומתי לפרוש? החלטות כאלה דורשות הכנה. <strong>ככל שמתחילים מוקדם יותר, יש יותר אפשרויות.</strong></p>
+  </div>
+  <div class="bottom"><span class="site">sapirdamari.co.il</span>
+    <span class="swipe">החליקו<span class="arrow"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></span></div>
+</section>
+
+<!-- 7: הנעה לפעולה -->
+<section class="slide cta">
+  <div class="top">
+    <div class="logo-wrap"><img class="logo" src="../images/logo.png" alt=""></div>
+    <div class="count">7/7</div>
+  </div>
+  <div class="body">
+    <div class="photo"><img src="../images/sapir-hero.jpg" alt=""></div>
+    <div>
+      <h2>זיהיתם את עצמכם באחת הטעויות?</h2>
+      <p class="text">בואו נעשה סדר. שיחת היכרות ללא עלות וללא התחייבות.</p>
+      <span class="btn">לתיאום שיחה ←</span>
+    </div>
+  </div>
+  <div class="bottom">
+    <span class="contact"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>054-6548696</span>
+    <span class="contact">sapirdamari.co.il</span>
+  </div>
+</section>
+
+</body>
+</html>
