@@ -502,6 +502,7 @@
     <div class="container footer__inner">
       <div>
         <strong>ספיר דמארי</strong> · תכנון פיננסי ותכנון פרישה
+        <span class="footer__links"><a href="privacy.html">מדיניות פרטיות</a></span>
       </div>
       <address>
         תוצרת הארץ 1, פתח תקווה · בנייני בסר, בניין C, קומה 6
@@ -512,6 +513,12 @@
       </address>
     </div>
   </footer>
+
+  <!-- הודעת פרטיות ועוגיות -->
+  <div class="consent" id="consent" role="region" aria-label="הודעת פרטיות" hidden>
+    <p>האתר משתמש בעוגיות ובכלי מדידה של Google ו-Meta כדי לשפר את החוויה ולמדוד פניות. <a href="privacy.html">למדיניות הפרטיות</a></p>
+    <button type="button" class="btn btn--gold consent__btn" id="consent-ok">הבנתי</button>
+  </div>
 
   <!-- כפתור וואטסאפ צף: תמיד זמין בפינה -->
   <a class="wa-float" href="https://wa.me/972546548696?text=%D7%94%D7%99%D7%99%20%D7%A1%D7%A4%D7%99%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%AA%D7%9B%D7%A0%D7%95%D7%9F%20%D7%A4%D7%99%D7%A0%D7%A0%D7%A1%D7%99" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ">
@@ -530,6 +537,25 @@
         }
       });
     });
+  </script>
+
+  <!-- הודעת פרטיות: מוצגת עד שלוחצים "הבנתי" -->
+  <script>
+    (function () {
+      var bar = document.getElementById('consent');
+      var seen = false;
+      try { seen = localStorage.getItem('consent_seen') === '1'; } catch (e) {}
+      if (seen) return;
+      bar.hidden = false;
+      document.body.classList.add('has-consent');
+      function fit() { document.documentElement.style.setProperty('--consent-h', bar.offsetHeight + 'px'); }
+      fit(); window.addEventListener('resize', fit);
+      document.getElementById('consent-ok').addEventListener('click', function () {
+        try { localStorage.setItem('consent_seen', '1'); } catch (e) {}
+        bar.hidden = true;
+        document.body.classList.remove('has-consent');
+      });
+    })();
   </script>
 
   <!-- מדידת פניות: שולח אירועים ל-Google Tag Manager -->
