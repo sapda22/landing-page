@@ -270,6 +270,40 @@
       </div>
     </section>
 
+    <!-- טופס השארת פרטים -->
+    <section class="section cta" id="contact">
+      <div class="container cta__inner">
+        <h2>השאירו פרטים לשיחת היכרות</h2>
+        <p>אחזור אליכם בהקדם. ללא עלות וללא התחייבות.</p>
+        <form class="lead-form" id="lead-form" novalidate>
+          <label class="lead-form__field">
+            <span>שם מלא</span>
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+          <label class="lead-form__field">
+            <span>טלפון</span>
+            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" required>
+          </label>
+          <label class="lead-form__field">
+            <span>מייל <small>(לא חובה)</small></span>
+            <input type="email" name="email" autocomplete="email" dir="ltr">
+          </label>
+          <input type="checkbox" name="botcheck" class="lead-form__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="btn btn--gold lead-form__btn">חזרו אליי</button>
+          <p class="lead-form__msg" id="lead-msg" role="status" aria-live="polite"></p>
+          <p class="lead-form__privacy">הפרטים ישמשו רק כדי לחזור אליכם. <a href="privacy.html">מדיניות פרטיות</a></p>
+        </form>
+        <div class="lead-form__thanks" id="lead-thanks" hidden>
+          <h3>תודה! הפרטים התקבלו.</h3>
+          <p>אחזור אליכם בהקדם.</p>
+        </div>
+        <p class="cta__or">מעדיפים לדבר עכשיו?</p>
+        <div class="hero__cta hero__cta--center">
+          <a class="btn btn--light" href="tel:+972546548696">חייגו <span dir="ltr">054-6548696</span></a>
+        </div>
+      </div>
+    </section>
+
     <!-- Pain points -->
     <section class="section">
       <div class="container">
@@ -485,34 +519,12 @@
     </section>
 
     <!-- Final CTA -->
-    <section class="section cta" id="contact">
+    <section class="section cta">
       <div class="container cta__inner">
         <h2>רוצה לתכנן את העתיד הפיננסי שלך?</h2>
-        <p>השאירו פרטים ואחזור אליכם לשיחת היכרות קצרה, ללא עלות וללא התחייבות.</p>
-        <form class="lead-form" id="lead-form" novalidate>
-          <label class="lead-form__field">
-            <span>שם מלא</span>
-            <input type="text" name="name" autocomplete="name" required>
-          </label>
-          <label class="lead-form__field">
-            <span>טלפון</span>
-            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" required>
-          </label>
-          <label class="lead-form__field">
-            <span>מייל <small>(לא חובה)</small></span>
-            <input type="email" name="email" autocomplete="email" dir="ltr">
-          </label>
-          <input type="checkbox" name="botcheck" class="lead-form__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button type="submit" class="btn btn--gold lead-form__btn">חזרו אליי</button>
-          <p class="lead-form__msg" id="lead-msg" role="status" aria-live="polite"></p>
-          <p class="lead-form__privacy">הפרטים ישמשו רק כדי לחזור אליכם. <a href="privacy.html">מדיניות פרטיות</a></p>
-        </form>
-        <div class="lead-form__thanks" id="lead-thanks" hidden>
-          <h3>תודה! הפרטים התקבלו.</h3>
-          <p>אחזור אליכם בהקדם.</p>
-        </div>
-        <p class="cta__or">מעדיפים לדבר עכשיו?</p>
+        <p>שיחה קצרה, בלי התחייבות. רק תמונה ברורה יותר.</p>
         <div class="hero__cta hero__cta--center">
+          <a class="btn btn--gold js-to-form" href="#contact">להשארת פרטים</a>
           <a class="btn btn--light" href="tel:+972546548696">חייגו <span dir="ltr">054-6548696</span></a>
         </div>
       </div>
