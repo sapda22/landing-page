@@ -563,6 +563,16 @@
         if (!name) { msg.textContent = 'נא למלא שם.'; msg.classList.add('is-error'); form.name.focus(); return; }
         if (phone.replace(/\D/g, '').length < 9) { msg.textContent = 'נא למלא מספר טלפון תקין.'; msg.classList.add('is-error'); form.phone.focus(); return; }
         if (email && !/^\S+@\S+\.\S+$/.test(email)) { msg.textContent = 'כתובת המייל לא נראית תקינה.'; msg.classList.add('is-error'); form.email.focus(); return; }
+        // עד שיוגדר מפתח Web3Forms: הפרטים נשלחים כהודעת וואטסאפ מוכנה
+        if (ACCESS_KEY.indexOf('WEB3FORMS') === 0) {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: 'generate_lead' });
+          var text = 'היי ספיר, אשמח שתחזרי אליי.\nשם: ' + name + '\nטלפון: ' + phone + (email ? '\nמייל: ' + email : '');
+          window.open('https://wa.me/972546548696?text=' + encodeURIComponent(text), '_blank');
+          form.hidden = true;
+          document.getElementById('lead-thanks').hidden = false;
+          return;
+        }
         btn.disabled = true; btn.textContent = 'שולח...'; msg.textContent = '';
         fetch('https://api.web3forms.com/submit', {
           method: 'POST',
