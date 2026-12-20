@@ -400,3 +400,34 @@ a { color: inherit; }
 .consent__btn { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
 .consent a { white-space: nowrap; }
 .legal-back { white-space: nowrap; padding: 8px 18px; font-size: 15px; }
+
+/* ---------- Lead form ---------- */
+.lead-form { position: relative;
+  max-width: 520px; margin: 28px auto 0; text-align: right;
+  background: #fff; color: var(--ink); border-radius: var(--radius);
+  padding: 26px 24px 18px; box-shadow: 0 16px 40px rgba(16, 40, 90, .25);
+  display: grid; gap: 14px;
+}
+.lead-form[hidden] { display: none; }
+.lead-form__field { display: grid; gap: 6px; font-weight: 700; font-size: 17px; }
+.lead-form__field small { font-weight: 400; color: var(--muted); }
+.lead-form__field input {
+  font: inherit; font-weight: 400; font-size: 18px;
+  padding: 14px 16px; border: 2px solid var(--line); border-radius: 12px;
+  background: #fff; color: var(--ink); width: 100%; text-align: right;
+}
+.lead-form__field input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px var(--blue-soft); }
+.lead-form__trap { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none; }
+.lead-form__btn { border: 0; cursor: pointer; font: inherit; font-weight: 800; font-size: 19px; padding: 16px; width: 100%; justify-content: center; }
+.lead-form__btn:disabled { opacity: .7; cursor: default; }
+.lead-form__msg { margin: 0; min-height: 1px; font-size: 15.5px; text-align: center; }
+.lead-form__msg.is-error { color: #C0392B; font-weight: 500; }
+.cta .lead-form__privacy { margin: 0; font-size: 13.5px; color: var(--muted); text-align: center; opacity: 1; }
+.lead-form__privacy a { color: var(--blue-dark); }
+.lead-form__thanks {
+  max-width: 520px; margin: 28px auto 0; background: #fff; color: var(--ink);
+  border-radius: var(--radius); padding: 30px 24px; box-shadow: 0 16px 40px rgba(16, 40, 90, .25);
+}
+.lead-form__thanks h3 { font-size: 24px; color: var(--blue-dark); margin-bottom: .3em; }
+.cta .lead-form__thanks p { margin: 0; color: var(--muted); opacity: 1; }
+.cta .cta__or { margin: 28px 0 4px; font-size: 16px; }

@@ -252,7 +252,7 @@
           <p class="hero__tagline">עבדת קשה כל החיים. הגיע הזמן שהכסף יעבוד בשבילך.</p>
           <p class="lead">כמה כסף יהיה לך בכל חודש אחרי הפרישה? מתי אפשר להפסיק לעבוד? קצבה או סכום חד־פעמי? נעשה בדיקת פנסיה, נסדר את קופות הגמל וקרנות ההשתלמות, ונבנה תוכנית פרישה ברורה ופשוטה שמתאימה לך.</p>
           <div class="hero__cta">
-            <a class="btn btn--gold js-calendly" href="https://calendly.com/sapir-damari-ins/intro" target="_blank" rel="noopener">לקביעת שיחת היכרות</a>
+            <a class="btn btn--gold js-to-form" href="#contact">לשיחת היכרות</a>
             <a class="btn btn--ghost" href="#how">איך זה עובד?</a>
           </div>
         </div>
@@ -323,7 +323,7 @@
           </li>
         </ol>
         <div class="mid-cta">
-          <a class="btn btn--gold js-calendly" href="https://calendly.com/sapir-damari-ins/intro" target="_blank" rel="noopener">לקביעת שיחת היכרות</a>
+          <a class="btn btn--gold js-to-form" href="#contact">לשיחת היכרות</a>
           <span class="mid-cta__note">ללא עלות וללא התחייבות</span>
         </div>
       </div>
@@ -485,12 +485,34 @@
     </section>
 
     <!-- Final CTA -->
-    <section class="section cta">
+    <section class="section cta" id="contact">
       <div class="container cta__inner">
         <h2>רוצה לתכנן את העתיד הפיננסי שלך?</h2>
-        <p>שיחה קצרה, בלי התחייבות. רק תמונה ברורה יותר.</p>
+        <p>השאירו פרטים ואחזור אליכם לשיחת היכרות קצרה, ללא עלות וללא התחייבות.</p>
+        <form class="lead-form" id="lead-form" novalidate>
+          <label class="lead-form__field">
+            <span>שם מלא</span>
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+          <label class="lead-form__field">
+            <span>טלפון</span>
+            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" required>
+          </label>
+          <label class="lead-form__field">
+            <span>מייל <small>(לא חובה)</small></span>
+            <input type="email" name="email" autocomplete="email" dir="ltr">
+          </label>
+          <input type="checkbox" name="botcheck" class="lead-form__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="btn btn--gold lead-form__btn">חזרו אליי</button>
+          <p class="lead-form__msg" id="lead-msg" role="status" aria-live="polite"></p>
+          <p class="lead-form__privacy">הפרטים ישמשו רק כדי לחזור אליכם. <a href="privacy.html">מדיניות פרטיות</a></p>
+        </form>
+        <div class="lead-form__thanks" id="lead-thanks" hidden>
+          <h3>תודה! הפרטים התקבלו.</h3>
+          <p>אחזור אליכם בהקדם.</p>
+        </div>
+        <p class="cta__or">מעדיפים לדבר עכשיו?</p>
         <div class="hero__cta hero__cta--center">
-          <a class="btn btn--gold js-calendly" href="https://calendly.com/sapir-damari-ins/intro" target="_blank" rel="noopener">לקביעת שיחת היכרות</a>
           <a class="btn btn--light" href="tel:+972546548696">חייגו <span dir="ltr">054-6548696</span></a>
         </div>
       </div>
@@ -525,18 +547,46 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
   </a>
 
-  <!-- Calendly: פותח את היומן בחלון מעל הדף; אם הסקריפט לא נטען, הקישור נפתח בלשונית חדשה -->
-  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
-  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+  <!-- טופס השארת פרטים: נשלח למייל דרך Web3Forms -->
   <script>
-    document.querySelectorAll('.js-calendly').forEach(function (btn) {
-      btn.addEventListener('click', function (e) {
-        if (window.Calendly) {
-          e.preventDefault();
-          Calendly.initPopupWidget({ url: btn.href + '?hide_gdpr_banner=1' });
-        }
+    (function () {
+      var ACCESS_KEY = 'WEB3FORMS_ACCESS_KEY';
+      var form = document.getElementById('lead-form');
+      var msg = document.getElementById('lead-msg');
+      var btn = form.querySelector('button[type="submit"]');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = form.name.value.trim();
+        var phone = form.phone.value.trim();
+        var email = form.email.value.trim();
+        msg.className = 'lead-form__msg';
+        if (!name) { msg.textContent = 'נא למלא שם.'; msg.classList.add('is-error'); form.name.focus(); return; }
+        if (phone.replace(/\D/g, '').length < 9) { msg.textContent = 'נא למלא מספר טלפון תקין.'; msg.classList.add('is-error'); form.phone.focus(); return; }
+        if (email && !/^\S+@\S+\.\S+$/.test(email)) { msg.textContent = 'כתובת המייל לא נראית תקינה.'; msg.classList.add('is-error'); form.email.focus(); return; }
+        btn.disabled = true; btn.textContent = 'שולח...'; msg.textContent = '';
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            access_key: ACCESS_KEY,
+            subject: 'פנייה חדשה מהאתר: ' + name,
+            from_name: 'אתר ספיר דמארי',
+            'שם': name, 'טלפון': phone, 'מייל': email || 'לא צוין',
+            botcheck: form.botcheck.checked
+          })
+        }).then(function (r) { return r.json(); }).then(function (data) {
+          if (!data.success) throw new Error(data.message);
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: 'generate_lead' });
+          form.hidden = true;
+          document.getElementById('lead-thanks').hidden = false;
+        }).catch(function () {
+          btn.disabled = false; btn.textContent = 'חזרו אליי';
+          msg.textContent = 'משהו השתבש בשליחה. אפשר להתקשר ישירות: 054-6548696';
+          msg.classList.add('is-error');
+        });
       });
-    });
+    })();
   </script>
 
   <!-- הודעת פרטיות: מוצגת עד שלוחצים "הבנתי" -->
@@ -568,15 +618,9 @@
       var ev = null;
       if (href.indexOf('wa.me') !== -1) ev = 'whatsapp_click';
       else if (href.indexOf('tel:') === 0) ev = 'phone_click';
-      else if (a.classList.contains('js-calendly')) ev = 'calendly_click';
+      else if (a.classList.contains('js-to-form')) ev = 'form_cta_click';
       else if (href.indexOf('share.google') !== -1) ev = 'google_reviews_click';
       if (ev) window.dataLayer.push({ event: ev, link_location: (a.closest('section, header, footer') || {}).className || 'floating' });
-    });
-    // פגישה שנקבעה בפועל בחלון של קלנדלי
-    window.addEventListener('message', function (e) {
-      if (e.origin === 'https://calendly.com' && e.data && e.data.event === 'calendly.event_scheduled') {
-        window.dataLayer.push({ event: 'calendly_booked' });
-      }
     });
   </script>
 </body>
