@@ -431,3 +431,29 @@ a { color: inherit; }
 .lead-form__thanks h3 { font-size: 24px; color: var(--blue-dark); margin-bottom: .3em; }
 .cta .lead-form__thanks p { margin: 0; color: var(--muted); opacity: 1; }
 .cta .cta__or { margin: 28px 0 4px; font-size: 16px; }
+
+/* ---------- Article pages (guides) ---------- */
+.page-hero { padding: 48px 0 8px; background: linear-gradient(180deg, var(--blue-soft) 0%, #fff 100%); }
+.page-hero h1 { font-size: clamp(32px, 4.6vw, 48px); font-weight: 800; letter-spacing: -.5px; margin-bottom: .45em; }
+.page-hero .lead { font-size: 18.5px; color: var(--muted); }
+.crumbs { font-size: 14.5px; color: var(--muted); margin-bottom: 18px; }
+.crumbs a { color: var(--blue-dark); text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+.article { padding-top: 40px; }
+.article h2 { font-size: clamp(24px, 3vw, 30px); font-weight: 800; color: var(--ink); margin: 1.6em 0 .5em; }
+.article h2:first-child { margin-top: 0; }
+.article p, .article li { font-size: 18px; color: #3B4658; }
+.article strong { color: var(--ink); }
+.article ul, .article ol { padding-inline-start: 24px; margin: 0 0 1.1em; }
+.article li { margin-bottom: .5em; }
+.article li::marker { color: var(--gold-dark); font-weight: 700; }
+.article a { color: var(--blue-dark); }
+.note {
+  background: var(--gold-soft); border-inline-start: 5px solid var(--gold);
+  border-radius: 12px; padding: 16px 20px; margin: 8px 0 1.2em; font-size: 17.5px; color: #3B4658;
+}
+.article .faq { margin-top: 16px; }
+.article .faq summary { font-size: 18px; }
+.article__disclaimer { margin-top: 36px; font-size: 14.5px !important; color: var(--muted) !important; }
+.faq__more { text-align: center; margin-top: 24px; }
+.faq__more a { color: var(--blue-dark); font-weight: 700; font-size: 17px; text-decoration: none; border-bottom: 2px solid var(--gold); }
